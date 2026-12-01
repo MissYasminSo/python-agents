@@ -1,8 +1,18 @@
 #!/usr/bin/python3
 
+import asyncio
 from ollama import generate
 from agents.agent import root_agent
+from google.adk.runners import InMemoryRunner
 
-# Regular response
-response = generate(root_agent, "Help ME!!!!")
-print(response['response'])
+async def main():
+    runner = InMemoryRunner(agent=root_agent)
+
+    prompt = input("Enter prompt: ")
+
+    await runner.run_debug(
+        prompt,
+        verbose=True
+    )
+
+asyncio.run(main())

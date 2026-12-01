@@ -1,6 +1,8 @@
 #!/usr/bin/python3
 
 from ollama import generate
+from agents.agent import root_agent
+
 # Regular response
-response = generate('llama3.2:1b', 'Why is the sky blue?')
+response = generate(root_agent, "Help ME!!!!")
 print(response['response'])
